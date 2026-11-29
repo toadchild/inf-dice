@@ -4,6 +4,7 @@ use strict;
 use warnings;
 use Time::HiRes qw(time);
 use CGI qw/:standard/;
+use HTML::Escape qw/escape_html/;
 use Data::Dumper;
 use POSIX;
 
@@ -630,9 +631,9 @@ sub print_player_output{
     my $ammo = param("p$player.ammo") // 'Normal';
     my $nwi = param("p$other.nwi");
     my $shasvastii = param("p$other.shasvastii");
-    my $w_type = param("p$other.w_type") // 'W';
-    my $name = param("p$player.unit") // 'Model A';
     my $other_name = param("p$other.unit") // 'Model B';
+    my $name = escape_html(param("p$player.unit")) // 'Model A';
+    my $other_name = escape_html(param("p$other.unit")) // 'Model B';
     my $symbiont = param("p$other.symbiont") // 0;
     my $operator_w = param("p$other.operator") // 0;
     my $action = param("p$player.action") // '';
@@ -843,13 +844,13 @@ sub print_hitbar_output{
 }
 
 sub print_roll_subtitle{
-    my $name1 = param("p1.unit") // 'Model A';
-    my $name2 = param("p2.unit") // 'Model B';
+    my $name1 = escape_html(param("p1.unit")) // 'Model A';
+    my $name2 = escape_html(param("p2.unit")) // 'Model B';
 
     my $act1 = param('p1.action');
     my $act2 = param('p2.action');
 
-    my $weapon1 = param("p1.weapon");
+    my $weapon1 = escape_html(param("p1.weapon"));
 
     if(exists($skill_codes->{$act1})){
         $weapon1 = $skill_codes->{$act1}{title};
@@ -859,7 +860,7 @@ sub print_roll_subtitle{
         $name1 .= " - " . $weapon1;
     }
 
-    my $weapon2 = param("p2.weapon");
+    my $weapon2 = escape_html(param("p2.weapon"));
 
     if(exists($skill_codes->{$act2})){
         $weapon2 = $skill_codes->{$act2}{title};
